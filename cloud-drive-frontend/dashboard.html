@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDrive - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="app-body">
+
+    <aside class="sidebar">
+
+        <a class="brand sidebar-brand" href="dashboard.html">
+            ☁ CloudDrive
+        </a>
+
+        <nav class="side-nav">
+            <a class="nav-link active" href="dashboard.html">▦ &nbsp; My files</a>
+            <a class="nav-link" href="#recentFiles">◷ &nbsp; Recent</a>
+            <a class="nav-link" href="#storageCard">▤ &nbsp; Storage</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="storage-mini">
+                <strong>Storage overview</strong>
+                <p><span id="usedStorage">0 MB</span> of 5 GB used</p>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="storageProgress"></div>
+                </div>
+
+                <small>AWS S3 cloud storage</small>
+            </div>
+
+            <button class="button-secondary logout-button" id="logoutButton">
+                Log out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h1>My files</h1>
+                <p class="muted">Manage your files in one place.</p>
+            </div>
+
+            <div class="user-chip">
+                <span class="avatar">U</span>
+                <span id="userName">User</span>
+            </div>
+
+        </header>
+
+
+        <section class="welcome-banner">
+
+            <div>
+                <p class="eyebrow light">WELCOME TO CLOUDDRIVE</p>
+                <h2>Your files, organized.</h2>
+                <p>Upload and manage your files securely in the cloud.</p>
+            </div>
+
+            <span class="banner-cloud">☁</span>
+
+        </section>
+
+
+        <section class="stats-grid" id="storageCard">
+
+            <article class="stat-card">
+                <span class="stat-icon blue">▤</span>
+                <p>Total files</p>
+                <strong id="totalFiles">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon purple">▧</span>
+                <p>Storage used</p>
+                <strong id="storageUsedLarge">0 MB</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon green">✓</span>
+                <p>Account status</p>
+                <strong class="status-text">Active</strong>
+            </article>
+
+        </section>
+
+
+        <section class="files-section" id="recentFiles">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>All files</h2>
+                    <p class="muted">Your uploaded files will appear here.</p>
+                </div>
+
+                <label class="upload-button" for="fileInput">
+                    ＋ Upload files
+                </label>
+
+                <input type="file" id="fileInput" multiple hidden>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table class="files-table">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="fileList">
+
+                        <tr class="empty-row">
+                            <td colspan="4">Loading your files...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="small-note">
+                Your files are stored securely using AWS S3 and managed through CloudDrive.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
